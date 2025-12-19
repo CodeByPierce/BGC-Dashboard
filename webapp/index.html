@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Club Dashboard</title>
+    <link rel="stylesheet" href="./css/master.css">
+    <link rel="stylesheet" href="./css/theme-renaissance.css" id="themeStylesheet">
+</head>
+<body>
+    <!-- Settings Icon -->
+    <button class="settings-icon" id="settingsIcon" aria-label="Settings">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 15.5A3.5 3.5 0 0 1 8.5 12A3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5a3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97c0-.33-.03-.65-.07-.97l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65A.488.488 0 0 0 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.63c-.04.32-.07.65-.07.97c0 .33.03.65.07.97l-2.11 1.66c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.13-.22.07-.49-.12-.64l-2.11-1.66Z"/>
+        </svg>
+    </button>
+
+    <!-- Settings Overlay -->
+    <div class="settings-overlay" id="settingsOverlay">
+        <div class="settings-panel">
+            <div class="settings-header">
+                <h2>Settings</h2>
+                <button class="settings-close" id="settingsClose" aria-label="Close Settings">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="settings-content">
+                <!-- Theme Selection -->
+                <div class="setting-group">
+                    <label for="themeSelect">Theme</label>
+                    <select id="themeSelect" class="theme-select">
+                        <option value="renaissance">Renaissance</option>
+                        <option value="southwest">Southwest</option>
+                    </select>
+                </div>
+
+                <!-- Title Setting -->
+                <div class="setting-group">
+                    <label for="titleInput">Title</label>
+                    <input type="text" id="titleInput" placeholder="Enter page title">
+                </div>
+
+                <!-- Shop Sign Toggle -->
+                <div class="setting-group toggle-group">
+                    <label for="shopSignToggle">Shop Sign</label>
+                    <label class="settings-toggle-switch">
+                        <input type="checkbox" id="shopSignToggle" checked>
+                        <span class="settings-toggle-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Shop Menu Toggle -->
+                <div class="setting-group toggle-group">
+                    <label for="shopMenuToggle">Shop Menu</label>
+                    <label class="settings-toggle-switch">
+                        <input type="checkbox" id="shopMenuToggle" checked>
+                        <span class="settings-toggle-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Decorations Toggle (Torches/Skulls) -->
+                <div class="setting-group toggle-group">
+                    <label for="decorationsToggle"><span id="decorationsLabel">Torches</span></label>
+                    <label class="settings-toggle-switch">
+                        <input type="checkbox" id="decorationsToggle" checked>
+                        <span class="settings-toggle-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Sheet IDs -->
+                <div class="setting-group">
+                    <label for="rulesSheetId">Rules Sheet ID</label>
+                    <input type="text" id="rulesSheetId" placeholder="Enter Google Sheets ID">
+                </div>
+
+                <div class="setting-group">
+                    <label for="scheduleSheetId">Schedule Sheet ID</label>
+                    <input type="text" id="scheduleSheetId" placeholder="Enter Google Sheets ID">
+                </div>
+
+                <div class="setting-group">
+                    <label for="shopSheetId">Shop Sheet ID</label>
+                    <input type="text" id="shopSheetId" placeholder="Enter Google Sheets ID">
+                </div>
+
+                <!-- Title Font Setting -->
+                <div class="setting-group">
+                    <label for="fontSelect">Title Font</label>
+                    <select id="fontSelect" class="font-select">
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header-section">
+            <h1 class="title" id="pageTitle">THE CLUB</h1>
+            
+            <!-- Hanging Shop Sign -->
+            <div class="shop-sign-container" id="shopSignContainer">
+                <div class="sign-hanger">
+                    <div class="nail"></div>
+                    <div class="chain"></div>
+                </div>
+                <div class="shop-status closed" id="shopStatus">Shop Closed</div>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid">
+            <!-- Rules Panel -->
+            <div class="panel rules-panel">
+                <h2 class="panel-header">Club Rules</h2>
+                <div class="rules-content">
+                    <ul class="rules-list" id="rulesList">
+                        <li class="loading">Loading rules...</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Schedule/Shop Panel -->
+            <div class="panel" id="dynamicPanel">
+                <h2 class="panel-header">
+                    <span class="panel-header-text" id="panelHeaderText">Schedule</span>
+                    <div class="toggle-switch" id="toggleSwitch">
+                        <svg class="toggle-icon clock-icon active" viewBox="0 0 24 24">
+                            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2m3.5 14L11 13V7h1.5v5.2l3.5 2.1-.5.7z"/>
+                        </svg>
+                        <svg class="toggle-icon cart-icon inactive" viewBox="0 0 24 24">
+                            <path d="M17 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2M1 2v2h2l3.6 7.6L5.2 14c-.1.3-.2.6-.2 1 0 1.1.9 2 2 2h12v-2H7.4c-.1 0-.2-.1-.2-.2v-.1l.9-1.7h7.5c.8 0 1.4-.4 1.7-1l3.6-6.5c.1-.2.1-.3.1-.5 0-.6-.4-1-1-1H5.2l-.9-2M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                        </svg>
+                        <div class="toggle-slider"></div>
+                    </div>
+                </h2>
+                <div class="dynamic-content">
+                    <div class="schedule-container" id="scheduleContainer">
+                        <div class="loading">Loading schedule...</div>
+                    </div>
+                    
+                    <div class="shop-menu" id="shopMenu">
+                        <div class="loading">Loading shop items...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>
